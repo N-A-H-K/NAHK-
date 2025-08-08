@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nahk!</title>
+  <style>
+    @font-face {
+      font-family: 'RansomNote';
+      src: url('RansomNote.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #ff6e3a, #ff9966);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .splash {
+      font-family: 'RansomNote', Arial, sans-serif;
+      font-size: 5rem;
+      font-weight: normal;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.3s ease;
+      color: white;
+      z-index: 2;
+    }
+    .splash:hover {
+      transform: scale(1.1);
+    }
+
+    .video-page {
+      display: none;
+      width: 100%;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+      background: transparent;
+      z-index: 2;
+      position: relative;
+    }
+
+    iframe {
+      width: 75%;
+      height: 75%;
+      border: none;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+      border-radius: 10px;
+      background: black;
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+  <div class="splash" id="splash">Nahk!</div>
+
+  <div class="video-page" id="videoPage">
+    <iframe
+      src="https://www.youtube.com/embed/RSydEiKTYoU"
+      allowfullscreen
+      title="Nahk! Video"
+    ></iframe>
+  </div>
+
+  <script>
+    const splash = document.getElementById('splash');
+    const videoPage = document.getElementById('videoPage');
+
+    splash.addEventListener('click', () => {
+      splash.style.display = 'none';
+      videoPage.style.display = 'flex';
+    });
+  </script>
+</body>
+</html>
