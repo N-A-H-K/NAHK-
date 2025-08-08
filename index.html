@@ -1,85 +1,166 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Nahk!</title>
-  <style>
-    @font-face {
-      font-family: 'RansomNote';
-      src: url('RansomNote.woff') format('woff');
-      font-weight: normal;
-      font-style: normal;
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nahk!</title>
+<style>
+  :root{
+    --orange-700:#e85c2c; --orange-500:#FF6E3A; --orange-300:#FF9966;
+    --yellow-300:#FFD166; --white:#fff; --charcoal:#1A1A1A;
+  }
+  @font-face {
+    font-family:'RansomNote'; src:url('RansomNote.woff') format('woff');
+    font-display:swap; font-weight:400; font-style:normal;
+  }
+  *{box-sizing:border-box} html,body{height:100%}
+  body{
+    margin:0; color:var(--white); font-family:Arial, sans-serif;
+    background:linear-gradient(to bottom,var(--orange-700) 0%,var(--orange-500) 20%,var(--orange-300) 100%);
+    overflow-y:auto; scroll-behavior:smooth;
+  }
 
-    body {
-      margin: 0;
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(to bottom, #ff6e3a, #ff9966);
-      position: relative;
-      overflow: hidden;
-    }
+  /* Splash (hero) */
+  header.hero{
+    height:100vh; display:flex; align-items:center; justify-content:center; position:relative;
+  }
+  .splash{
+    display:inline-block;
+    font-family:'RansomNote', Arial, sans-serif;
+    font-size:clamp(3rem,10vw,6rem); text-shadow:0 4px 18px rgba(0,0,0,.35);
+    color:inherit; text-decoration:none;
+  }
+  .hero .hint{
+    position:absolute; bottom:24px; left:50%; transform:translateX(-50%);
+    opacity:.9; font-size:.95rem;
+  }
 
-    .splash {
-      font-family: 'RansomNote', Arial, sans-serif;
-      font-size: 5rem;
-      font-weight: normal;
-      cursor: pointer;
-      text-align: center;
-      transition: transform 0.3s ease;
-      color: white;
-      z-index: 2;
-    }
-    .splash:hover {
-      transform: scale(1.1);
-    }
+  /* Reels container */
+  main.reels{
+    height:100vh; overflow-y:auto; scroll-snap-type:y mandatory;
+    -webkit-overflow-scrolling:touch; position:relative;
+  }
+  .reel{
+    position:relative; height:100vh; width:100%;
+    scroll-snap-align:center; display:flex; align-items:center; justify-content:center;
+    padding:20px;
+  }
+  .card{
+    width:min(92vw, 540px); height:min(92vh, 960px);
+    border-radius:16px; overflow:hidden; background:#000;
+    box-shadow:0 10px 40px rgba(0,0,0,.35); position:relative;
+  }
+  .card video, .card img{
+    width:100%; height:100%; object-fit:cover; display:block;
+  }
+  .caption{
+    position:absolute; left:12px; bottom:12px; right:12px;
+    font-size:.95rem; line-height:1.2; text-shadow:0 2px 8px rgba(0,0,0,.6);
+    background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.35) 100%);
+    padding:8px 10px; border-radius:10px;
+  }
 
-    .video-page {
-      display: none;
-      width: 100%;
-      height: 100vh;
-      justify-content: center;
-      align-items: center;
-      background: transparent;
-      z-index: 2;
-      position: relative;
-    }
+  /* Socials (fixed) */
+  .social-links{
+    position:fixed; right:16px; bottom:16px; display:flex; gap:12px; z-index:10;
+  }
+  .social-links a{ width:36px; height:36px; display:inline-flex; }
+  .social-links img{ width:100%; height:100%; opacity:.9; transition:transform .2s,opacity .2s,filter .2s; display:block; }
+  .social-links img:hover{ transform:scale(1.08); opacity:1; filter:drop-shadow(0 0 8px var(--yellow-300)); }
 
-    iframe {
-      width: 75%;
-      height: 75%;
-      border: none;
-      box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
-      border-radius: 10px;
-      background: black;
-      position: relative;
-      z-index: 2;
-    }
-  </style>
+  /* Back-to-top */
+  .back-top{
+    position:fixed; left:16px; bottom:16px; z-index:10;
+    background:var(--orange-500); border:none; color:#fff; border-radius:999px;
+    padding:10px 12px; display:flex; align-items:center; gap:6px; cursor:pointer;
+    box-shadow:0 6px 18px rgba(0,0,0,.25); opacity:.95;
+  }
+  .back-top:hover{ background:var(--orange-700); }
+
+  @media (max-width:640px){
+    .social-links a{ width:32px; height:32px; }
+  }
+</style>
 </head>
 <body>
-  <div class="splash" id="splash">Nahk!</div>
 
-  <div class="video-page" id="videoPage">
-    <iframe
-      src="https://www.youtube.com/embed/RSydEiKTYoU"
-      allowfullscreen
-      title="Nahk! Video"
-    ></iframe>
-  </div>
+<header class="hero" id="top">
+  <a href="video.html" class="splash" aria-label="Nahk splash">Nahk!</a>
+  <div class="hint">for the love of the art • scroll to view</div>
+</header>
 
-  <script>
-    const splash = document.getElementById('splash');
-    const videoPage = document.getElementById('videoPage');
+<main class="reels" id="reels" aria-live="polite">
+  <!-- Slides injected by JS from reels.json -->
+</main>
 
-    splash.addEventListener('click', () => {
-      splash.style.display = 'none';
-      videoPage.style.display = 'flex';
-    });
-  </script>
+<!-- Socials (YouTube Music → IG → X → YouTube) -->
+<div class="social-links" aria-label="Social links">
+  <a href="https://music.youtube.com/channel/UC2eMaTCjCfnFaBkZnwlzN_Q" target="_blank" aria-label="YouTube Music"><img src="youtube-music.svg" alt="YouTube Music"></a>
+  <a href="https://instagram.com/punknahk" target="_blank" aria-label="Instagram"><img src="instagram.svg" alt="Instagram"></a>
+  <a href="https://x.com/punknahk" target="_blank" aria-label="X"><img src="x.svg" alt="X"></img></a>
+  <a href="https://youtube.com/@nahk" target="_blank" aria-label="YouTube"><img src="youtube.svg" alt="YouTube"></a>
+</div>
+
+<button class="back-top" onclick="document.getElementById('top').scrollIntoView({\"behavior\":\"smooth\"})" aria-label="Back to top">
+  ↑ Top
+</button>
+
+<script>
+async function loadReels() {
+  const container = document.getElementById('reels');
+  try {
+    const res = await fetch('reels.json', { cache: 'no-store' });
+    const items = await res.json();
+
+    for (const item of items) {
+      const slide = document.createElement('section');
+      slide.className = 'reel';
+
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      if (item.type === 'video') {
+        const vid = document.createElement('video');
+        vid.src = item.src; vid.muted = true; vid.playsInline = true; vid.preload = 'metadata'; vid.loop = true;
+        card.appendChild(vid);
+      } else {
+        const img = document.createElement('img');
+        img.src = item.src; img.alt = item.alt || 'Post';
+        card.appendChild(img);
+      }
+
+      if (item.caption) {
+        const cap = document.createElement('div');
+        cap.className = 'caption';
+        cap.textContent = item.caption;
+        card.appendChild(cap);
+      }
+
+      slide.appendChild(card);
+      container.appendChild(slide);
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const vid = entry.target.querySelector('video');
+        if (!vid) return;
+        if (entry.isIntersecting) { vid.play().catch(()=>{}); }
+        else { vid.pause(); vid.currentTime = 0; }
+      });
+    }, { threshold: 0.6 });
+
+    document.querySelectorAll('.reel').forEach(sec => io.observe(sec));
+
+  } catch (e) {
+    console.warn('Failed to load reels.json', e);
+    const msg = document.createElement('p');
+    msg.style.textAlign = 'center';
+    msg.textContent = 'No reels available yet.';
+    container.appendChild(msg);
+  }
+}
+window.addEventListener('DOMContentLoaded', loadReels);
+</script>
+
 </body>
 </html>

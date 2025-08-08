@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nahk! Video</title>
+<style>
+  body {
+    margin: 0;
+    background: linear-gradient(to bottom, #e85c2c 0%, #FF6E3A 20%, #FF9966 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    color: white;
+  }
+  iframe {
+    width: min(90vw, 960px);
+    aspect-ratio: 16 / 9;
+    border: none;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+    border-radius: 12px;
+  }
+  .back-btn {
+    margin-top: 20px;
+    padding: 10px 16px;
+    background: #FF6E3A;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  }
+  .back-btn:hover { background: #e85c2c; }
+</style>
+</head>
+<body>
+
+<iframe src="https://www.youtube.com/embed/RSydEiKTYoU"
+  title="Nahk! Video"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  allowfullscreen></iframe>
+
+<button class="back-btn" onclick="window.location.href='index.html'">← Back</button>
+
+</body>
+</html>
