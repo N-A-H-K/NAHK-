@@ -13,12 +13,32 @@
     font-family:'RansomNote'; src:url('RansomNote.woff') format('woff');
     font-display:swap; font-weight:400; font-style:normal;
   }
-  *{box-sizing:border-box} html,body{height:100%}
-  body{
-    margin:0; color:var(--white); font-family:Arial, sans-serif;
-    background:linear-gradient(to bottom,var(--orange-700) 0%,var(--orange-500) 20%,var(--orange-300) 100%);
-    overflow-y:auto; scroll-behavior:smooth;
-  }
+  *{box-sizing:border-box}
+  
+html, body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+.border-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border: 6px solid transparent;
+  background: linear-gradient(var(--y, 50%) var(--x, 50%), #e85c2c, #FF6E3A, #FFD166) border-box;
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+.page-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
 
   /* Splash (hero) */
   header.hero{
@@ -35,29 +55,9 @@
     opacity:.9; font-size:.95rem;
   }
 
-  /* Reels container */
+  /* Reels container hidden */
   main.reels{
-    height:100vh; overflow-y:auto; scroll-snap-type:y mandatory;
-    -webkit-overflow-scrolling:touch; position:relative;
-  }
-  .reel{
-    position:relative; height:100vh; width:100%;
-    scroll-snap-align:center; display:flex; align-items:center; justify-content:center;
-    padding:20px;
-  }
-  .card{
-    width:min(92vw, 540px); height:min(92vh, 960px);
-    border-radius:16px; overflow:hidden; background:#000;
-    box-shadow:0 10px 40px rgba(0,0,0,.35); position:relative;
-  }
-  .card video, .card img{
-    width:100%; height:100%; object-fit:cover; display:block;
-  }
-  .caption{
-    position:absolute; left:12px; bottom:12px; right:12px;
-    font-size:.95rem; line-height:1.2; text-shadow:0 2px 8px rgba(0,0,0,.6);
-    background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.35) 100%);
-    padding:8px 10px; border-radius:10px;
+    display: none;
   }
 
   /* Socials (fixed) */
@@ -67,100 +67,36 @@
   .social-links a{ width:36px; height:36px; display:inline-flex; }
   .social-links img{ width:100%; height:100%; opacity:.9; transition:transform .2s,opacity .2s,filter .2s; display:block; }
   .social-links img:hover{ transform:scale(1.08); opacity:1; filter:drop-shadow(0 0 8px var(--yellow-300)); }
-
-  /* Back-to-top */
-  .back-top{
-    position:fixed; left:16px; bottom:16px; z-index:10;
-    background:var(--orange-500); border:none; color:#fff; border-radius:999px;
-    padding:10px 12px; display:flex; align-items:center; gap:6px; cursor:pointer;
-    box-shadow:0 6px 18px rgba(0,0,0,.25); opacity:.95;
-  }
-  .back-top:hover{ background:var(--orange-700); }
-
-  @media (max-width:640px){
-    .social-links a{ width:32px; height:32px; }
-  }
 </style>
 </head>
 <body>
+<div class="border-wrapper">
+<div class="page-content">
 
 <header class="hero" id="top">
   <a href="video.html" class="splash" aria-label="Nahk splash">Nahk!</a>
-  <div class="hint">for the love of the art • scroll to view</div>
+  <div class="hint">for the love of the art</div>
 </header>
 
 <main class="reels" id="reels" aria-live="polite">
-  <!-- Slides injected by JS from reels.json -->
 </main>
 
-<!-- Socials (YouTube Music → IG → X → YouTube) -->
 <div class="social-links" aria-label="Social links">
-  <a href="https://music.youtube.com/channel/UC2eMaTCjCfnFaBkZnwlzN_Q" target="_blank" aria-label="YouTube Music"><img src="youtube-music.svg" alt="YouTube Music"></a>
-  <a href="https://instagram.com/punknahk" target="_blank" aria-label="Instagram"><img src="instagram.svg" alt="Instagram"></a>
-  <a href="https://x.com/punknahk" target="_blank" aria-label="X"><img src="x.svg" alt="X"></img></a>
-  <a href="https://youtube.com/@nahk" target="_blank" aria-label="YouTube"><img src="youtube.svg" alt="YouTube"></a>
+  <a href="https://music.youtube.com/channel/UC2eMaTCjCfnFaBkZnwlzN_Q" target="_blank"><img src="youtube-music.svg" alt="YouTube Music"></a>
+  <a href="https://instagram.com/punknahk" target="_blank"><img src="instagram.svg" alt="Instagram"></a>
+  <a href="https://x.com/punknahk" target="_blank"><img src="x.svg" alt="X"></a>
+  <a href="https://youtube.com/@nahk" target="_blank"><img src="youtube.svg" alt="YouTube"></a>
 </div>
 
-<button class="back-top" onclick="document.getElementById('top').scrollIntoView({\"behavior\":\"smooth\"})" aria-label="Back to top">
-  ↑ Top
-</button>
-
+</div>
+</div>
 <script>
-async function loadReels() {
-  const container = document.getElementById('reels');
-  try {
-    const res = await fetch('reels.json', { cache: 'no-store' });
-    const items = await res.json();
-
-    for (const item of items) {
-      const slide = document.createElement('section');
-      slide.className = 'reel';
-
-      const card = document.createElement('div');
-      card.className = 'card';
-
-      if (item.type === 'video') {
-        const vid = document.createElement('video');
-        vid.src = item.src; vid.muted = true; vid.playsInline = true; vid.preload = 'metadata'; vid.loop = true;
-        card.appendChild(vid);
-      } else {
-        const img = document.createElement('img');
-        img.src = item.src; img.alt = item.alt || 'Post';
-        card.appendChild(img);
-      }
-
-      if (item.caption) {
-        const cap = document.createElement('div');
-        cap.className = 'caption';
-        cap.textContent = item.caption;
-        card.appendChild(cap);
-      }
-
-      slide.appendChild(card);
-      container.appendChild(slide);
-    }
-
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        const vid = entry.target.querySelector('video');
-        if (!vid) return;
-        if (entry.isIntersecting) { vid.play().catch(()=>{}); }
-        else { vid.pause(); vid.currentTime = 0; }
-      });
-    }, { threshold: 0.6 });
-
-    document.querySelectorAll('.reel').forEach(sec => io.observe(sec));
-
-  } catch (e) {
-    console.warn('Failed to load reels.json', e);
-    const msg = document.createElement('p');
-    msg.style.textAlign = 'center';
-    msg.textContent = 'No reels available yet.';
-    container.appendChild(msg);
-  }
-}
-window.addEventListener('DOMContentLoaded', loadReels);
+document.addEventListener('mousemove', e => {
+  const x = e.clientX / window.innerWidth * 100;
+  const y = e.clientY / window.innerHeight * 100;
+  document.documentElement.style.setProperty('--x', x + '%');
+  document.documentElement.style.setProperty('--y', y + '%');
+});
 </script>
-
 </body>
 </html>
